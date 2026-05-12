@@ -1,0 +1,77 @@
+---
+title: "How to install retroview with Fabric and Iris Shaders"
+description: "Step-by-step guide to installing retroview: set up Fabric and Iris, download the shader zip, and enable it in Minecraft's video settings."
+---
+
+retroview runs on [Iris Shaders](https://irisshaders.dev/), not OptiFine. Before installing the shader, you need Fabric and Iris set up for your Minecraft version. The steps below walk through the full process for a fresh installation using Minecraft 1.21.5 and the latest tested versions of each dependency.
+
+<Warning>
+retroview requires Iris. It is **not** compatible with OptiFine. Installing it through OptiFine will not work.
+</Warning>
+
+## Prerequisites
+
+<Steps>
+  <Step title="Install Fabric">
+    Download the [Fabric installer](https://fabricmc.net/use/installer/) and run it for Minecraft **1.21.5**. Select Fabric Loader version **0.16.14** (the version used by retroview's build). After installation, launch Minecraft once with the new Fabric profile to generate the mods folder.
+
+    ```bash
+    # Or use the Fabric CLI installer if preferred
+    java -jar fabric-installer.jar client -mcversion 1.21.5 -loader 0.16.14
+    ```
+  </Step>
+  <Step title="Install Iris Shaders">
+    Download Iris **1.8.11+1.21.5-fabric** (the latest build tested with retroview) from the [Iris releases page](https://irisshaders.dev/download) and place the `.jar` in your Minecraft `mods` folder. Iris supports Minecraft **1.16.5 and later**, so earlier versions also work.
+
+    <Note>
+    Iris bundles Sodium. If you download Iris from its official site, you do not need to install Sodium separately — it is included.
+    </Note>
+  </Step>
+  <Step title="Install Sodium (optional)">
+    If you downloaded Iris without the bundled Sodium, or want the standalone version, add **Sodium mc1.21.5-0.6.12-fabric** to your mods folder. Sodium is optional but recommended for the best performance alongside Iris.
+  </Step>
+  <Step title="Download retroview">
+    Download retroview **1.1.1** (latest release) from your preferred platform:
+
+    <Tabs>
+      <Tab title="Modrinth">
+        Go to [modrinth.com/shader/retroview](https://modrinth.com/shader/retroview) and click **Download** on the latest version. Save the `.zip` file — do not extract it.
+      </Tab>
+      <Tab title="CurseForge">
+        Go to [curseforge.com/minecraft/shaders/retroview](https://curseforge.com/minecraft/shaders/retroview) and download the latest file. Save the `.zip` file — do not extract it.
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Place retroview in your shaderpacks folder">
+    Copy the downloaded `.zip` into your Minecraft `shaderpacks` folder. Do not unzip it.
+
+    <Tabs>
+      <Tab title="Windows">
+        ```
+        %appdata%\.minecraft\shaderpacks
+        ```
+        Press `Win + R`, paste the path above, and press Enter.
+      </Tab>
+      <Tab title="macOS">
+        ```
+        ~/Library/Application Support/minecraft/shaderpacks
+        ```
+        In Finder, press `Cmd + Shift + G` and paste the path above.
+      </Tab>
+      <Tab title="Linux">
+        ```
+        ~/.minecraft/shaderpacks
+        ```
+      </Tab>
+    </Tabs>
+
+    Alternatively, open Minecraft with Iris installed, go to **Options → Video Settings → Shader Packs**, and click **Open Shader Pack Folder** to navigate there directly.
+  </Step>
+  <Step title="Enable retroview in-game">
+    Launch Minecraft and open **Options → Video Settings → Shader Packs**. Select `retroview-1.1.1.zip` from the list and click **Apply**. The shader loads immediately — no restart required.
+  </Step>
+</Steps>
+
+## After installation
+
+Once retroview is active, you can tune all visual effects through the shader options panel. Open **Options → Video Settings → Shader Packs → Shader Options** to adjust pixelation strength, scanlines, dithering, vignette, and more. See the [quickstart](/quickstart) for suggested starting settings, or the [shader options](/configuration/shader-options) reference for the full option list.

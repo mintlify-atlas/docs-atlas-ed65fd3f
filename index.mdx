@@ -1,133 +1,49 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "retroview: Lightweight Retro Shader Pack for Minecraft"
+description: "A lightweight, retro-style shader pack that transforms Minecraft into a pixelated, classic console experience. Runs smoothly on low-end hardware."
 ---
 
-## Setting up
+retroview is a free, open-source Minecraft shader pack that wraps your world in a nostalgic retro filter — complete with pixelation, scanlines, ordered dithering, and a CRT-style vignette. It runs through [Iris](https://irisshaders.dev/) and works with any Minecraft version from 1.16.5 through the latest releases.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="star" href="/introduction">
+    Learn what retroview is and what visual effects it applies to your Minecraft world.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Installation" icon="download" href="/installation">
+    Download and install retroview via Iris in a few simple steps.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Shader options" icon="sliders" href="/configuration/shader-options">
+    Tune pixelation, scanlines, dithering, and vignette to get your perfect retro look.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Compatibility" icon="check" href="/compatibility/requirements">
+    Check which Minecraft versions, mods, and resource packs work with retroview.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What retroview does
 
-Everything you need to create world-class documentation.
+retroview applies a stack of post-processing effects directly to Minecraft's rendered output:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+- **Pixelation** — snaps the image to a coarser grid, giving that classic low-resolution console feel
+- **Ordered dithering** — uses a 4×4 Bayer matrix to reduce colors while preserving smooth gradients
+- **Scanlines** — alternating rows are dimmed slightly to mimic a CRT display
+- **Vignette** — screen edges darken toward the corners for a cinematic retro look
+- **Color bleed** — a subtle chromatic shift simulates phosphor glow on old monitors
+- **Atmospheric fog** — distance-based fog blends with the sky color for added depth
 
-## Make your content agent ready
+All effects are individually tunable through Iris's built-in shader options menu.
 
-Make your docs work for humans and AI agents alike.
-
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Steps>
+  <Step title="Install Iris">
+    Download [Iris Shaders](https://irisshaders.dev/) for your Minecraft version and install it like any other mod.
+  </Step>
+  <Step title="Download retroview">
+    Grab the latest `.zip` from [Modrinth](https://modrinth.com/shader/retroview) or [CurseForge](https://curseforge.com/minecraft/shaders/retroview).
+  </Step>
+  <Step title="Load the shader">
+    In Minecraft, go to **Options → Video Settings → Shader Packs**, then select the retroview `.zip` file.
+  </Step>
+  <Step title="Tune to taste">
+    Open the shader options panel to adjust pixelation strength, scanline intensity, and more.
+  </Step>
+</Steps>

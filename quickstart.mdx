@@ -1,81 +1,69 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
-icon: 'rocket'
+title: "Quickstart: dial in your retro look with retroview"
+description: "Enable retroview, open shader options, and dial in a great retro look fast. Covers the most impactful settings and recommended starting values."
 ---
 
-## Get started in three steps
+Once retroview is installed and enabled, the fastest way to get a great retro look is to adjust two options first: `retroPixelScale` for the overall pixel grid size, and `retroLevels` for color depth. The defaults are tuned to be visually clear without being extreme — from there you can push further in either direction. All changes apply immediately with no restart needed.
 
-Get your documentation site running locally and make your first customization.
+<Note>
+If retroview isn't installed yet, complete the [installation](/installation) steps first, then return here.
+</Note>
 
-### Step 1: Set up your local environment
+## Quick setup
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+<Steps>
+  <Step title="Enable the shader">
+    Launch Minecraft and open **Options → Video Settings → Shader Packs**. Select `retroview-1.1.1.zip` and click **Apply**. The retro effects activate immediately.
+  </Step>
+  <Step title="Open shader options">
+    In the Shader Packs screen, click **Shader Options** (or press the options button next to retroview in the list). This opens Iris's built-in panel where all retroview settings live.
+  </Step>
+  <Step title="Adjust retroPixelScale first">
+    `retroPixelScale` controls the size of the pixel grid. The default is **5.0** — try lowering it to **3.0** for a noticeably stronger pixelation effect, or raise it toward 8.0 for a subtler look.
 
-### Step 2: Deploy your changes
+    <Tip>
+    Start at `retroPixelScale = 3.0` for a strong, unmistakable retro effect. It's the single biggest visual change you can make.
+    </Tip>
+  </Step>
+  <Step title="Adjust retroLevels for color depth">
+    `retroLevels` sets how many color levels are available after dithering. The default is **31.0**, which gives a modern-ish palette. Lower it to reduce colors and push further into retro territory.
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    <Tip>
+    Set `retroLevels = 8.0` for extreme color reduction that mimics early 8-bit or 16-bit palette constraints.
+    </Tip>
+  </Step>
+  <Step title="Fine-tune the remaining effects">
+    With pixelation and color depth set, adjust the remaining options to taste:
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    - Raise `retroScanStrength` above **0.08** to make scanlines more visible
+    - Raise `retroVignetteStrength` above **0.25** for a darker CRT-edge effect
+    - Lower `retroDitherStrength` below **1.0** to soften the Bayer dither pattern
+  </Step>
+</Steps>
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+## Default option values
 
-### Step 3: Go live
+These are the defaults shipped with retroview, sourced directly from `composite.fsh`:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+| Option | Default | What to change it for |
+|---|---|---|
+| `retroPixelScale` | `5.0` | Lower for more pixelation, raise for subtler effect |
+| `retroLevels` | `31.0` | Lower for fewer colors and a more retro palette |
+| `retroScanStrength` | `0.08` | Raise to make CRT scanlines more visible |
+| `retroVignetteStrength` | `0.25` | Raise to darken screen edges more |
+| `retroDitherStrength` | `1.0` | Lower to soften dithering, raise to intensify it |
+
+<Note>
+All shader option changes take effect immediately. You do not need to restart Minecraft or reload the shader to see changes.
+</Note>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Shader options" icon="sliders" href="/configuration/shader-options">
+    Full reference for every retroview option, including valid ranges and tuning guidance.
+  </Card>
+  <Card title="Compatibility" icon="check" href="/compatibility/requirements">
+    Check which Minecraft versions, mods, and resource packs work with retroview.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

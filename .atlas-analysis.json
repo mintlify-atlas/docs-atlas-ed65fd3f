@@ -1,0 +1,53 @@
+{
+  "projectType": "general",
+  "projectName": "retroview",
+  "projectDescription": "A lightweight, retro-style shader pack for Minecraft that transforms your world with a pixelated, classic console aesthetic.",
+  "theme": "almond",
+  "primaryColor": "#04ac5c",
+  "lightColor": "#1fd56c",
+  "darkColor": "#17221f",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": ["introduction", "installation", "quickstart"]
+      },
+      {
+        "group": "Configuration",
+        "pages": ["configuration/shader-options", "configuration/performance"]
+      },
+      {
+        "group": "Compatibility",
+        "pages": ["compatibility/requirements", "compatibility/resource-packs"]
+      },
+      {
+        "group": "Reference",
+        "pages": ["reference/shader-pipeline", "reference/changelog"]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Retro pixelation effect with configurable pixel scale",
+    "Bayer 4x4 ordered dithering for authentic retro color reduction",
+    "CRT-style scanline overlay",
+    "Vignette effect for cinematic retro look",
+    "Chromatic aberration / color bleed simulation",
+    "Dynamic shadow rendering via Iris shader pipeline",
+    "Atmospheric fog with distance-based blending",
+    "Extremely lightweight — runs on low-end hardware",
+    "Compatible with vanilla Minecraft and most resource packs",
+    "Supports Minecraft 1.16.5 through latest snapshots"
+  ],
+  "publicApiSurface": [
+    "retroLevels — number of color levels (lower = more retro)",
+    "retroPixelScale — pixelation strength",
+    "retroScanStrength — scanline intensity",
+    "retroVignetteStrength — vignette darkness",
+    "retroDitherStrength — dithering strength",
+    "composite.fsh — main retro post-processing pass",
+    "composite1.fsh — atmospheric fog pass",
+    "final.fsh — gamma correction output pass",
+    "gbuffers_terrain.fsh — terrain geometry buffer",
+    "lib/shadowDistort.glsl — shadow map distortion utility"
+  ]
+}
